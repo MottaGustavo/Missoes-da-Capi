@@ -1,103 +1,32 @@
 # Missões da Capi
 
-Jogo educativo para crianças de **5 a 6 anos**, feito para rodar direto no navegador (computador, tablet ou celular). A Capi acompanha a criança em três missões, fala cada pergunta em voz alta e comemora cada acerto.
+Jogo educativo que roda no navegador, para crianças de 5 a 6 anos (Educação Infantil, Pré-escola II).
 
-O jogo funciona como uma ferramenta pedagógica de aprendizagem e de acompanhamento do desenvolvimento da criança, com uma experiência lúdica, interativa e adequada à realidade da Educação Infantil.
+**Jogar:** https://mottagustavo.github.io/Missoes-da-Capi/
 
-## Como funciona
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/01-tela-inicial.webp" alt="Tela inicial com a Capi de capelo de formatura e o botão Jogar"></td>
+    <td width="50%"><img src="docs/screenshots/02-missao-cores.webp" alt="Missão 2: arrastar cada bichinho para a cor dele"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03-missao-sombras.webp" alt="Missão 2: levar cada figura para a sombra dela"></td>
+    <td width="50%"><img src="docs/screenshots/04-missao-blocos.webp" alt="Missão 3: bater nos blocos com a picareta e contar até achar o diamante"></td>
+  </tr>
+</table>
 
-1. A criança informa nome, idade e escola.
-2. A Capi apresenta cada missão (Fácil, Média e Difícil).
-3. A criança responde às perguntas tocando, arrastando ou raspando a tela.
-4. Cada acerto vale uma estrela. Em caso de erro, a Capi incentiva a tentar de novo.
-5. No fim, a criança vê quantas estrelas ganhou.
+## Sobre o projeto
 
-Todas as perguntas são faladas. Nenhuma depende de leitura.
+Fizemos este jogo em grupo para a Curricularização da Extensão do curso de Sistemas de Informação da UNIFEBE, em parceria com a Secretaria Municipal de Educação de Brusque. A ideia era ter algo simples, que funcionasse nos aparelhos das escolas (Chromebook, notebook e celular).
 
-## Áreas de aprendizagem
+A Capi, uma capivara, acompanha a criança por três missões (fácil, média e difícil), com 20 perguntas no total. Todas são faladas em voz alta, então a criança não precisa saber ler. Os temas são sons e sílabas, noções de espaço, matemática simples e percepção visual.
 
-- Sons e Sílabas
-- Noções de Espaço
-- Matemática Simples
-- Percepção Visual e Sensorial
+As atividades são de tocar na resposta, arrastar peças, estourar balões, raspar a tela, bater nos blocos para achar o diamante e abrir o cofre. A cada acerto a criança ganha uma estrela, e no erro a Capi pede para tentar de novo.
 
-Cada pergunta tem a área e a habilidade trabalhada registradas no HTML (`data-area` e `data-habilidade`).
+O jogo não guarda nem envia nenhum dado. O que a criança digita no começo fica só no navegador.
 
-## Tipos de atividade
+## Como foi feito
 
-| Tipo | Como a criança joga |
-|---|---|
-| Escolha | Toca na resposta certa |
-| Estourar balões | Estoura os balões da cor pedida |
-| Arrastar | Leva cada peça ao lugar certo |
-| Raspar | Raspa a tela para achar a Capi |
-| Blocos | Bate nos blocos com a picareta e conta até achar o diamante |
-| Cofre | Descobre a senha e digita no teclado |
+É só HTML, CSS e JavaScript, sem bibliotecas. Para rodar na sua máquina, abra a pasta com um servidor estático, por exemplo `python -m http.server`.
 
-## Situação atual e planejamento
-
-**Hoje o jogo tem 20 perguntas** distribuídas em 3 missões:
-
-| Missão | Nível | Perguntas |
-|---|---|---|
-| 1 | Fácil | 6 |
-| 2 | Médio | 7 |
-| 3 | Difícil | 7 |
-
-**Meta:** 60 perguntas, sendo 20 por nível, com 5 perguntas por área em cada nível:
-
-- Sons e Sílabas: 5 perguntas
-- Noções de Espaço: 5 perguntas
-- Matemática Simples: 5 perguntas
-- Percepção Visual e Sensorial: 5 perguntas
-
-Os níveis Médio e Difícil seguem a mesma divisão do Fácil.
-
-### Próximos passos
-
-- Completar as perguntas de Sons e Sílabas (hoje há apenas 1).
-- Chegar a 20 perguntas por nível.
-- Salvar o desempenho das crianças (hoje nome, idade e escola não são guardados).
-
-## Tecnologias
-
-HTML, CSS e JavaScript puros, sem bibliotecas e sem etapa de instalação.
-
-## Como rodar
-
-Use um servidor local, como a extensão **Live Server** do VS Code, e abra `index.html`. Abrir o arquivo direto no navegador pode bloquear o carregamento de alguns recursos.
-
-## Estrutura
-
-```
-index.html
-css/style.css
-js/jogo.js
-assets/
-  audio/    narração em mp3
-  img/      capi, elementos, fundos e ícones
-  emoji/    emojis em SVG
-```
-
-### Áudios
-
-Ficam em `assets/audio`, em mp3, com nome em minúsculas. O jogo procura cada arquivo pelo nome. Se o arquivo não existir, ele usa a voz do navegador no lugar.
-
-| Quando toca | Arquivos |
-|---|---|
-| Cada pergunta | `q01.mp3` até `q20.mp3` |
-| Som do bichinho (pergunta 3) | `som-q03.mp3` |
-| Início das missões | `missao-1.mp3`, `missao-2.mp3`, `missao-3.mp3` |
-| Acerto | `acerto-1.mp3` até `acerto-5.mp3` |
-| Erro | `erro-1.mp3` até `erro-4.mp3` |
-| Fim do jogo | `fim.mp3` |
-| Contagem da picareta | `conta-1.mp3` até `conta-5.mp3` |
-| Bloco sem diamante | `bloco-vazio.mp3` |
-
-Total: 40 arquivos.
-
-## Créditos
-
-- **Imagens:** todas geradas no ChatGPT.
-- **Áudios:** gerados no ElevenLabs, com a voz **Hope**.
-- **Emojis:** desenhos em SVG da pasta `assets/emoji`, usados em poucos pontos do jogo: 🔊 (ouvir de novo), ⭐ (estrelas), 🔒 e 🔓 (cofre), ❓ (padrões), 💪 (incentivo no erro) e 🎉 (fim do jogo). *(Confira e complete aqui o nome do conjunto de emojis usado, com a licença.)*
+O código foi escrito com ajuda do Claude (Anthropic), a partir das nossas ideias, requisitos e testes. As imagens foram geradas no ChatGPT e as narrações no ElevenLabs.
